@@ -2,6 +2,7 @@ import datetime
 from django.shortcuts import render, redirect, reverse
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from django.db.models import Count
 from web import models
 from web.forms.login import LoginForm
@@ -143,6 +144,7 @@ def article_edit(request, *args, **kwargs):
 
 
 @csrf_exempt
+@require_POST
 def article_hide(request, *args, **kwargs):
     """隐藏文章"""
     msg = ""
@@ -158,6 +160,7 @@ def article_hide(request, *args, **kwargs):
 
 
 @csrf_exempt
+@require_POST
 def article_delete(request, *args, **kwargs):
     """删除文章"""
     models.Article.objects.filter(pk=kwargs.get('id')).first().delete()
@@ -182,6 +185,7 @@ def comment(request):
 
 
 @csrf_exempt
+@require_POST
 def comment_delete(request):
     """删除评论"""
     id = request.POST.get('id')
@@ -309,6 +313,7 @@ def picture_upload(request):
 
 
 @csrf_exempt
+@require_POST
 def album_hide(request, *args, **kwargs):
     """隐藏专题"""
     msg = ""
@@ -324,6 +329,7 @@ def album_hide(request, *args, **kwargs):
 
 
 @csrf_exempt
+@require_POST
 def album_delete(request, *args, **kwargs):
     """删除专题"""
     album = models.Album.objects.filter(pk=kwargs.get('id')).first()
@@ -336,6 +342,7 @@ def album_delete(request, *args, **kwargs):
 
 
 @csrf_exempt
+@require_POST
 def picture_hide(request, *args, **kwargs):
     """隐藏专题"""
     msg = ""
@@ -351,6 +358,7 @@ def picture_hide(request, *args, **kwargs):
 
 
 @csrf_exempt
+@require_POST
 def picture_delete(request, *args, **kwargs):
     """删除照片"""
     picture = models.Pictures.objects.filter(pk=kwargs.get('id')).first()
